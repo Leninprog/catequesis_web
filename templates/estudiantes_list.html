@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+{% if desactivados %}
+  <h2>Estudiantes desactivados</h2>
+  <a class="btn" href="{{ url_for('listar_estudiantes') }}">Ver activos</a>
+{% else %}
+  <a class="btn" href="{{ url_for('nuevo_estudiante') }}">+ Nuevo Estudiante</a>
+  <a class="btn" href="{{ url_for('listar_desactivados') }}">Ver desactivados</a>
+{% endif %}
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Cédula</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Fecha Nac.</th>
+      <th>Parroquia</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for e in estudiantes %}
+    <tr>
+      <td>{{ e.idEstudiante }}</td>
+      <td>{{ e.cedula }}</td>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.apellido }}</td>
+      <td>{{ e.fechaNacimiento }}</td>
+      <td>{{ e.Parroquia_idParroquia }}</td>
+
+      <td>
+        {% if desactivados %}
+          <form action="{{ url_for('reactivar_estudiante', id=e.idEstudiante) }}"
+                method="POST" style="display:inline;">
+            <button type="submit">Reactivar</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('editar_estudiante', id=e.idEstudiante) }}">Editar</a>
+
+          <form action="{{ url_for('eliminar_estudiante', id=e.idEstudiante) }}"
+                method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('¿Desactivar estudiante?')">
+              Desactivar
+            </button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

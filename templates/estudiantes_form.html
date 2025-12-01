@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>{{ 'Editar' if estudiante else 'Nuevo' }} Estudiante</h2>
+
+<form method="POST">
+  <label>Cédula</label>
+  <input name="cedula" required value="{{ estudiante.cedula if estudiante else '' }}">
+
+  <label>Nombre</label>
+  <input name="nombre" required value="{{ estudiante.nombre if estudiante else '' }}">
+
+  <label>Apellido</label>
+  <input name="apellido" required value="{{ estudiante.apellido if estudiante else '' }}">
+
+  <label>Fecha de nacimiento</label>
+  <input type="date" name="fechaNacimiento" required
+         value="{{ estudiante.fechaNacimiento if estudiante else '' }}">
+
+  <label>Dirección</label>
+  <input name="direccion" required value="{{ estudiante.direccion if estudiante else '' }}">
+
+  <label>Teléfono representante</label>
+  <input name="telefonoRepresentante" required value="{{ estudiante.telefonoRepresentante if estudiante else '' }}">
+
+  <label>Nombre representante</label>
+  <input name="nombreRepresentante" required value="{{ estudiante.nombreRepresentante if estudiante else '' }}">
+
+  <label>ID Parroquia</label>
+  <input name="parroquia" required value="{{ estudiante.Parroquia_idParroquia if estudiante else 1 }}">
+
+  <button type="submit">Guardar</button>
+  <a href="{{ url_for('listar_estudiantes') }}">Cancelar</a>
+</form>
+
+{% endblock %}
